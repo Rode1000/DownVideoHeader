@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DownVideoHeader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>DownVideoHeader</h1>
+
+        <div class="input-section">
+            <div class="form-group">
+                <label for="urlInput">URL del Video</label>
+                <input type="text" id="urlInput" placeholder="https://ejemplo.com/video..." />
+            </div>
+
+            <div class="form-group">
+                <label for="headersInput">Headers (Raw)</label>
+                <textarea id="headersInput" placeholder="User-Agent: Mozilla/5.0...
+Accept: */*..."></textarea>
+            </div>
+
+            <button id="analyzeBtn" class="btn primary">Analizar URL</button>
+        </div>
+
+        <div id="loadingSection" class="hidden">
+            <div class="spinner"></div>
+            <p>Obteniendo información del video...</p>
+        </div>
+
+        <div id="selectionSection" class="hidden">
+            <div class="form-group">
+                <label for="filenameInput">Nombre del Archivo</label>
+                <input type="text" id="filenameInput" />
+            </div>
+
+            <div class="formats-container">
+                <div class="format-group">
+                    <h3>Video</h3>
+                    <select id="videoSelect"></select>
+                </div>
+
+                <div class="format-group">
+                    <h3>Audio</h3>
+                    <select id="audioSelect"></select>
+                </div>
+            </div>
+
+            <div class="subtitles-container">
+                <h3>Subtítulos</h3>
+                <div id="subsList" class="checkbox-list"></div>
+            </div>
+
+            <button id="downloadBtn" class="btn success">Descargar</button>
+        </div>
+
+        <div id="progressSection" class="hidden">
+            <h3>Progreso</h3>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="progressText">0%</p>
+            <button id="cancelBtn" class="btn danger" style="margin-top: 10px;">Cancelar Descarga</button>
+            <pre id="logOutput"></pre>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
